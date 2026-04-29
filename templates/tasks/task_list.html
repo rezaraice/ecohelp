@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h1 class="display-6">Волонтерские задачи</h1>
+    </div>
+    <div class="col-md-6">
+        <form method="get" class="d-flex shadow-sm">
+            <input type="text" name="q" class="form-control me-2" placeholder="Поиск по названию..." value="{{ request.GET.q }}">
+            <button class="btn btn-success" type="submit">Найти</button>
+        </form>
+    </div>
+</div>
+
+<div class="mb-4">
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{% url 'task_list' %}" class="btn btn-sm {% if not request.GET.category %}btn-success{% else %}btn-outline-success{% endif %}">
+            Все категории
+        </a>
+        {% for cat_slug, cat_name in categories %}
+        <a href="{% url 'task_list' %}?category={{ cat_slug }}"
+           class="btn btn-sm {% if request.GET.category == cat_slug %}btn-success{% else %}btn-outline-success{% endif %}">
+            {{ cat_name }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="row">
+    {% for task in tasks %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title text-success mb-0">{{ task.title }}</h5>
+                    <span class="badge bg-light text-dark border small">{{ task.get_category_display }}</span>
+                </div>
+                <p class="card-text text-muted">{{ task.description|truncatewords:15 }}</p>
+                <span class="badge {% if task.status == 'open' %}bg-primary{% elif task.status == 'done' %}bg-success{% else %}bg-warning{% endif %}">
+                    {{ task.get_status_display }}
+                </span>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'task_detail' task.pk %}" class="btn btn-sm btn-outline-success w-100">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <p class="lead text-muted">Задач в этой категории пока нет. 🌿</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

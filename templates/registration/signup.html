@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-4">
+            <h3 class="text-center mb-4 text-success">Регистрация</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success w-100 mt-3">Создать аккаунт</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
